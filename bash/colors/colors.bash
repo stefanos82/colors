@@ -12,10 +12,8 @@ color_range() {
     local end=$2
     local anyground=$3
 
-    for ((color=start; color <= end; color++))
-    do
-        if [ $((color % 16)) == 0 ]
-        then
+    for ((color=start; color <= end; color++)); do
+        if [ $((color % 16)) == 0 ]; then
             printf "\n"
         fi
 
