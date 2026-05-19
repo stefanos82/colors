@@ -1,11 +1,14 @@
-FOREGROUND = 38
-BACKGROUND = 48
-INITIAL = 0
-FINAL = 255
+class ConstantsNamespace:
+    __slots__ = ()
+    FOREGROUND = 38
+    BACKGROUND = 48
+    START = 0
+    END = 255
+
 
 def color_range(start, end, anyground):
     resetdefault = "\x1b[0m"
-    resetwithspace = "\x1b[0m "
+    resetwithspace = f"{resetdefault} "
 
     resetoutput = resetwithspace
     for color in range(start, end+1):
@@ -19,11 +22,12 @@ def color_range(start, end, anyground):
 
 
 def main():
-    print(f"\x1b[1;39m{INITIAL} to {FINAL} Colors (FOREGROUND)\x1b[22;0m")
-    color_range(INITIAL, FINAL, FOREGROUND)
+    constants = ConstantsNamespace()
+    print(f"\x1b[1;39m{constants.START} to {constants.END} Colors (FOREGROUND)\x1b[22;0m")
+    color_range(constants.START, constants.END, constants.FOREGROUND)
     print("\n")
-    print(f"\x1b[1;39m{INITIAL} to {FINAL} Colors (BACKGROUND)\x1b[22;0m")
-    color_range(INITIAL, FINAL, BACKGROUND)
+    print(f"\x1b[1;39m{constants.START} to {constants.END} Colors (BACKGROUND)\x1b[22;0m")
+    color_range(constants.START, constants.END, constants.BACKGROUND)
     print("\n")
 
 if __name__ == '__main__':
