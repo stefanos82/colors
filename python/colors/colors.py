@@ -1,3 +1,4 @@
+# Special thanks to article https://realpython.com/python-constants/
 class ConstantsNamespace:
     __slots__ = ()
     FOREGROUND = 38
