@@ -1,12 +1,7 @@
 public class Main {
-    final static int FOREGROUND = 38;
-    final static int BACKGROUND = 48;
-    final static int INITIAL = 0;
-    final static int FINAL = 255;
-
     static void color_range(int start, int end, int anyground) {
         String resetdefault = "\u001b[0m";
-        String resetwithspace = resetdefault.concat(" ");
+        String resetwithspace = String.format("%s ", resetdefault);
         String resetoutput = resetwithspace;
 
         for (int color = start; color <= end; color++) {
@@ -23,6 +18,11 @@ public class Main {
     }
 
     public static void main(String[] args) {
+        final int FOREGROUND = 38;
+        final int BACKGROUND = 48;
+        final int INITIAL = 0;
+        final int FINAL = 255;
+
         System.out.printf("\u001b[1;39m%d to %d Colors (FOREGROUND)\u001b[22;0m\n", INITIAL, FINAL);
         color_range(INITIAL, FINAL, FOREGROUND);
         System.out.println("\n");
