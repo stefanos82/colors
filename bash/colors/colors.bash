@@ -2,11 +2,6 @@
 
 set -e
 
-FOREGROUND=38
-BACKGROUND=48
-INITIAL=0
-FINAL=255
-
 color_range() {
     local start=$1
     local end=$2
@@ -20,6 +15,11 @@ color_range() {
         printf "\033[%d;5;%dm%3d\033[0m " "$anyground" "$color" "$color"
     done
 }
+
+FOREGROUND=38
+BACKGROUND=48
+INITIAL=0
+FINAL=255
 
 printf "\033[1;39m%d to %d Colors (FOREGROUND)\033[22;0m\n" "$INITIAL" "$FINAL"
 color_range $INITIAL $FINAL $FOREGROUND
