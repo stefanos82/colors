@@ -1,12 +1,7 @@
-const FOREGROUND = 38;
-const BACKGROUND = 48;
-const INITIAL = 0;
-const FINAL = 255;
-
 function color_range(start, end, anyground) {
 
     const resetdefault = "\x1b[0m";
-    const resetwithspace = "\x1b[0m ";
+    const resetwithspace = `${resetdefault} `;
 
     let resetoutput = resetwithspace;
 
@@ -22,6 +17,11 @@ function color_range(start, end, anyground) {
         process.stdout.write(`\x1b[${anyground};5;${color}m${color.toString().padStart(3)}${resetoutput}`);
     }
 }
+
+const FOREGROUND = 38;
+const BACKGROUND = 48;
+const INITIAL = 0;
+const FINAL = 255;
 
 process.stdout.write(`\x1b[1;39m${INITIAL} to ${FINAL} Colors (FOREGROUND)\x1b[22;0m\n`);
 color_range(INITIAL, FINAL, FOREGROUND);
