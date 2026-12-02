@@ -1,7 +1,5 @@
 use v5.16;
 
-my ($FOREGROUND, $BACKGROUND, $INITIAL, $FINAL) = (38, 48, 0, 255);
-
 my $resetdefault = "\x1b[0m";
 my $resetwithspace = "$resetdefault ";
 
@@ -20,6 +18,8 @@ sub color_range {
         printf("\x1b[%d;5;%dm%3d%s", $anyground, $color, $color, $resetoutput);
     }
 }
+
+my ($FOREGROUND, $BACKGROUND, $INITIAL, $FINAL) = (38, 48, 0, 255);
 
 printf("\x1b[1;37m%d to %d Colors (FOREGROUND)%s\n", $INITIAL, $FINAL, $resetdefault);
 color_range($INITIAL, $FINAL, $FOREGROUND);
