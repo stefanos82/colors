@@ -1,8 +1,3 @@
-FOREGROUND = 38
-BACKGROUND = 48
-INITIAL = 0
-FINAL = 255
-
 def color_range(start, daEnd, anyground)
   resetdefault = "\x1b[0m"
   resetwithspace = "%s " % resetdefault
@@ -21,6 +16,11 @@ def color_range(start, daEnd, anyground)
     printf("\x1b[%d;5;%dm%3d%s", anyground, color, color, resetoutput)
   end
 end
+
+FOREGROUND = 38
+BACKGROUND = 48
+INITIAL = 0
+FINAL = 255
 
 puts "\x1b[1;39m#{INITIAL} to #{FINAL} Colors (FOREGROUND)\x1b[22;0m"
 color_range(INITIAL, FINAL, FOREGROUND)
