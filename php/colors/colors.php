@@ -1,13 +1,8 @@
 <?php
 
-const FOREGROUND = 38;
-const BACKGROUND = 48;
-const INITIAL = 0;
-const FINALE = 255;
-
 function color_range($start, $end, $anyground) {
     $resetdefault = "\x1b[0m";
-    $resetwithspace = "\x1b[0m ";
+    $resetwithspace = "$resetdefault ";
 
     $resetoutput = $resetwithspace;
 
@@ -23,6 +18,11 @@ function color_range($start, $end, $anyground) {
         printf("\x1b[%d;5;%dm%3d%s", $anyground, $color, $color, $resetoutput);
     }
 }
+
+const FOREGROUND = 38;
+const BACKGROUND = 48;
+const INITIAL = 0;
+const FINALE = 255;
 
 printf("\x1b[1;39m%d to %d Colors (FOREGROUND)\x1b[22;0m\n", INITIAL, FINALE);
 color_range(INITIAL, FINALE, FOREGROUND);
