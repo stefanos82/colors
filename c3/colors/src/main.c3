@@ -3,15 +3,15 @@ import std::io;
 
 fn void color_range(int start, int end, int anyground)
 {
-    String resetdefault = "\x1b[0m";
-    String resetwithspace = String.tconcat(resetdefault, " ");
+    var $resetdefault = "\x1b[0m";
+    String resetwithspace = @sprintf("%s ", $resetdefault);
 
     String resetoutput = resetwithspace;
 
     for (int color = start; color <= end; color++) {
         if (color % 16 == 0) io::printn();
 
-        if (color == end) resetoutput = resetdefault;
+        if (color == end) resetoutput = $resetdefault;
 
         io::printf("\x1b[%d;5;%dm%3d%s", anyground, color, color, resetoutput);
     }
