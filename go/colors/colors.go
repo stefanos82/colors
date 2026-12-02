@@ -2,13 +2,6 @@ package main
 
 import "fmt"
 
-const (
-	FOREGROUND = 38
-	BACKGROUND = 48
-	INITIAL    = 0
-	FINAL      = 255
-)
-
 func ColorRange(start int, end int, anyground int) {
 	const (
 		resetdefault   = "\x1b[0m"
@@ -28,6 +21,13 @@ func ColorRange(start int, end int, anyground int) {
 }
 
 func main() {
+	const (
+		FOREGROUND = 38
+		BACKGROUND = 48
+		INITIAL    = 0
+		FINAL      = 255
+	)
+
 	fmt.Printf("\x1b[1;39m%d to %d Colors (FOREGROUND)\x1b[22;0m\n",
 		INITIAL, FINAL)
 	ColorRange(INITIAL, FINAL, FOREGROUND)
