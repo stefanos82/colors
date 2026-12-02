@@ -1,12 +1,6 @@
 require 'io'
 require 'os'
 
-local FOREGROUND <comptime> = 38
-local BACKGROUND <comptime> = 48
-
-local CLR_BEGIN <comptime> = 0
-local CLR_END <comptime> = 255
-
 local function color_range(first: integer, last: integer, anyground: integer)
   local resetcolor <comptime> = "\x1b[0m"
   local resetoutput = resetcolor .. " "
@@ -19,6 +13,12 @@ local function color_range(first: integer, last: integer, anyground: integer)
     io.writef("\x1b[%d;5;%dm%3d%s", anyground, color, color, resetoutput)
   end
 end
+
+local FOREGROUND <comptime> = 38
+local BACKGROUND <comptime> = 48
+
+local CLR_BEGIN <comptime> = 0
+local CLR_END <comptime> = 255
 
 do
   io.writef("\x1b[1;39m0 to %d Colors (FOREGROUND)\x1b[22;0m\n", CLR_END)
