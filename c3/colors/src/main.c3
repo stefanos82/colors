@@ -19,17 +19,17 @@ fn void color_range(int start, int end, int anyground)
 
 fn void main()
 {
-    var $fohground = 38;
-    var $bahground = 48;
+    const FOREGROUND = 38;
+    const BACKGROUND = 48;
 
-    var $clrBegin = 0;
-    var $clrEnd = 255;
+    const COLOR_BEGIN = 0;
+    const COLOR_END   = 255;
 
-    io::printfn("\x1b[1;39m%d to %d Colors (FOREGROUND)\x1b[22;0m", $clrBegin, $clrEnd);
-    color_range($clrBegin, $clrEnd, $fohground);
+    io::printfn("\x1b[1;39m%d to %d Colors (FOREGROUND)\x1b[22;0m", COLOR_BEGIN, COLOR_END);
+    color_range(COLOR_BEGIN, COLOR_END, FOREGROUND);
     io::printn("\n");
 
-    io::printfn("\x1b[1;39m%d to %d Colors (BACKGROUND)\x1b[22;0m", $clrBegin, $clrEnd);
-    color_range($clrBegin, $clrEnd, $bahground);
+    io::printfn("\x1b[1;39m%d to %d Colors (BACKGROUND)\x1b[22;0m", COLOR_BEGIN, COLOR_END);
+    color_range(COLOR_BEGIN, COLOR_END, BACKGROUND);
     io::printn("\n");
 }
